@@ -1,0 +1,33 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Daftar Produk</h2>
+    <a href="/products/create" class="btn btn-primary">Tambah Produk</a>
+</div>
+ 
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nama</th>
+            <th>Harga</th>
+            <th>Deskripsi</th>
+            <th>Aksi</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{range .Products}}
+        <tr>
+            <td>{{.ID}}</td>
+            <td>{{.Name}}</td>
+            <td>Rp {{.Price}}</td>
+            <td>{{.Description}}</td>
+            <td>
+                <a href="/products/edit/{{.ID}}" class="btn btn-sm btn-warning">Edit</a>
+                <a href="/products/delete/{{.ID}}" class="btn btn-sm btn-danger"
+                   onclick="return confirm('Yakin hapus?')">Hapus</a>
+            </td>
+        </tr>
+        {{else}}
+        <tr><td colspan="5" class="text-center">Belum ada data produk.</td></tr>
+        {{end}}
+    </tbody>
+</table>
