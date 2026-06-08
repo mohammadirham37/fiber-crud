@@ -13,6 +13,9 @@ func main() {
 	// 1. Inisialisasi Database
 	database.Connect()
 
+	// Inisialisasi session store (mirip config session Laravel)
+	database.ConnectSession()
+
 	// 2. Auto Migrate GORM (mirip php artisan migrate)
 	database.DB.AutoMigrate(&models.JenisProduk{}, &models.Product{}, &models.User{})
 
