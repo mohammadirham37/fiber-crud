@@ -14,7 +14,7 @@ func main() {
 	database.Connect()
 
 	// 2. Auto Migrate GORM (mirip php artisan migrate)
-	database.DB.AutoMigrate(&models.Product{})
+	database.DB.AutoMigrate(&models.JenisProduk{}, &models.Product{}, &models.User{})
 
 	// 3. Setup Template Engine
 	engine := html.New("./views", ".html")
