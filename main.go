@@ -13,8 +13,13 @@ func main() {
 	// 1. Inisialisasi Database
 	database.Connect()
 
+	// Inisialisasi session store (mirip config session Laravel)
+	database.ConnectSession()
+
 	// 2. Auto Migrate GORM (mirip php artisan migrate)
-	database.DB.AutoMigrate(&models.Product{})
+	database.DB.AutoMigrate(&models.JenisProduk{}, &models.Product{})
+	// User dimigrasi terpisah agar tidak terpengaruh error migrasi tabel lain
+	database.DB.AutoMigrate(&models.User{})
 
 	// 3. Setup Template Engine
 	engine := html.New("./views", ".html")
