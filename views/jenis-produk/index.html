@@ -1,0 +1,31 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Daftar Jenis Produk</h2>
+    <a href="/jenis-produk/create" class="btn btn-primary">Tambah Jenis Produk</a>
+</div>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nama</th>
+            <th>Deskripsi</th>
+            <th>Aksi</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{range .JenisList}}
+        <tr>
+            <td>{{.ID}}</td>
+            <td>{{.Nama}}</td>
+            <td>{{.Deskripsi}}</td>
+            <td>
+                <a href="/jenis-produk/edit/{{.ID}}" class="btn btn-sm btn-warning">Edit</a>
+                <a href="/jenis-produk/delete/{{.ID}}" class="btn btn-sm btn-danger"
+                   onclick="return confirm('Yakin hapus?')">Hapus</a>
+            </td>
+        </tr>
+        {{else}}
+        <tr><td colspan="4" class="text-center">Belum ada data jenis produk.</td></tr>
+        {{end}}
+    </tbody>
+</table>

@@ -10,7 +10,7 @@ import (
 // Menampilkan semua data (GET)
 func ProductIndex(c *fiber.Ctx) error {
 	var products []models.Product
-	database.DB.Find(&products) // Mirip Product::all()
+	database.DB.Preload("JenisProduk").Find(&products) // Mirip Product::with('jenisProduk')->get()
 
 	return c.Render("products/index", fiber.Map{
 		"Products": products,
@@ -19,7 +19,12 @@ func ProductIndex(c *fiber.Ctx) error {
 
 // Menampilkan form tambah (GET)
 func ProductCreate(c *fiber.Ctx) error {
-	return c.Render("products/create", fiber.Map{}, "layouts/main")
+	var jenisList []models.JenisProduk
+	database.DB.Find(&jenisList) // Data untuk dropdown pilihan jenis
+
+	return c.Render("products/create", fiber.Map{
+		"JenisList": jenisList,
+	}, "layouts/main")
 }
 
 // Menyimpan data (POST)
@@ -46,8 +51,12 @@ func ProductEdit(c *fiber.Ctx) error {
 		return c.Status(404).SendString("Produk tidak ditemukan")
 	}
 
+	var jenisList []models.JenisProduk
+	database.DB.Find(&jenisList) // Data untuk dropdown pilihan jenis
+
 	return c.Render("products/edit", fiber.Map{
-		"Product": product,
+		"Product":   product,
+		"JenisList": jenisList,
 	}, "layouts/main")
 }
 

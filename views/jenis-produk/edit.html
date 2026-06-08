@@ -1,0 +1,13 @@
+<h2>Edit Jenis Produk</h2>
+<form action="/jenis-produk/update/{{.Jenis.ID}}" method="POST">
+    <div class="mb-3">
+        <label>Nama Jenis</label>
+        <input type="text" name="Nama" value="{{.Jenis.Nama}}" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label>Deskripsi</label>
+        <textarea name="Deskripsi" class="form-control">{{.Jenis.Deskripsi}}</textarea>
+    </div>
+    <button type="submit" class="btn btn-success">Update</button>
+    <a href="/jenis-produk" class="btn btn-secondary">Batal</a>
+</form>

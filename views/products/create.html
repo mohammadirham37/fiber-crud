@@ -5,6 +5,15 @@
         <input type="text" name="Name" class="form-control" required>
     </div>
     <div class="mb-3">
+        <label>Jenis Produk</label>
+        <select name="JenisProdukID" class="form-control" required>
+            <option value="">-- Pilih Jenis --</option>
+            {{range .JenisList}}
+            <option value="{{.ID}}">{{.Nama}}</option>
+            {{end}}
+        </select>
+    </div>
+    <div class="mb-3">
         <label>Harga</label>
         <input type="number" name="Price" class="form-control" required>
     </div>
